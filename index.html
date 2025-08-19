@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Aromas - Cafetería de Especialidad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables y Reset */
+        :root {
+            --cafe-oscuro: #3E2723;
+            --cafe-medio: #5D4037;
+            --cafe-claro: #8D6E63;
+            --beige: #EFEBE9;
+            --crema: #FFECB3;
+            --dorado: #FFD54F;
+            --blanco: #FFFFFF;
+            --sombra: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--beige);
+            color: var(--cafe-oscuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Estilos del Header */
+        header {
+            background-color: var(--cafe-oscuro);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px var(--sombra);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            font-size: 2.5rem;
+            color: var(--dorado);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--blanco);
+        }
+        
+        .logo-text span {
+            color: var(--dorado);
+            display: block;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            margin-top: 0.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 0.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            display: block;
+            font-weight: 500;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Efectos del menú */
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dorado);
+            z-index: -1;
+            border-radius: 30px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        
+        nav ul li a:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        nav ul li a:hover {
+            color: var(--cafe-oscuro);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(62, 39, 35, 0.7), rgba(62, 39, 35, 0.7)), url('https://images.unsplash.com/photo
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+            position: relative;
+            animation: heroZoom 20s infinite alternate;
+        }
+        
+        @keyframes heroZoom {
+            0% { background-position: center; }
+            100% { background-position: bottom right; }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--dorado);
+            color: var(--cafe-oscuro);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid var(--dorado);
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--dorado);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Secciones de contenido */
+        section {
+            padding: 5rem 0;
+        }
+        
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--cafe-medio);
+            position: relative;
+        }
+        
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--dorado);
+        }
+        
+        /* Sección Quiénes Somos */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--blanco);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--sombra);
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa
+        }
+        
+        /* Sección Misión */
+        .mission {
+            background-color: var(--cafe-medio);
+            color: var(--blanco);
+            text-align: center;
+        }
+        
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+        }
+        
+        .mission-statement {
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+            padding: 0 2rem;
+        }
+        
+        .mission-statement::before, .mission-statement::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--dorado);
+            position: absolute;
+        }
+        
+        .mission-statement::before {
+            top: -20px;
+            left: 0;
+        }
+        
+        .mission-statement::after {
+            bottom: -40px;
+            right: 0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--dorado);
+            margin-bottom: 1rem;
+        }
+        
+        /* Sección Servicios */
+        .services {
+            background-color: var(--blanco);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--beige);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--sombra);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            margin-bottom: 1rem;
+            color: var(--cafe-medio);
+        }
+        
+        /* Sección Sucursales */
+        .branches {
+            background-color: var(--beige);
+        }
+        
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .branch-card {
+            background: var(--blanco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--sombra);
+            transition: transform 0.3s ease;
+        }
+        
+        .branch-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .branch-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .branch-info {
+            padding: 1.5rem;
+        }
+        
+        .branch-info h3 {
+            color: var(--cafe-medio);
+            margin-bottom: 0.5rem;
+        }
+        
+        .branch-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Sección Tienda */
+        .store {
+            background-color: var(--blanco);
+        }
+        
+        .store-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .store-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: var(--beige);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--dorado);
+            color: var(--cafe-oscuro);
+        }
+        
+        .cart-btn {
+            background-color: var(--cafe-medio);
+            color: var(--blanco);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-btn:hover {
+            background-color: var(--cafe-oscuro);
+            transform: translateY(-3px);
+        }
+        
+        .cart-count {
+            background-color: var(--dorado);
+            color: var(--cafe-oscuro);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: var(--beige);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--sombra);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .product-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--dorado);
+            color: var(--cafe-oscuro);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--cafe-medio);
+        }
+        
+        .product-details {
+            margin: 1rem 0;
+        }
+        
+        .product-details p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-details i {
+            color: var(--dorado);
+            width: 20px;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--cafe-oscuro);
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        
+        .add-to-cart {
+            background-color: var(--dorado);
+            color: var(--cafe-oscuro);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--cafe-medio);
+            color: var(--blanco);
+        }
+        
+        /* Carrito de compras */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .cart {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--blanco);
+            padding: 2rem;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .cart-overlay.active .cart {
+            transform: translateX(0);
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--beige);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--cafe-medio);
+        }
+        
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--beige);
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-price {
+            color: var(--cafe-medio);
+            font-weight: bold;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            background: var(--beige);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 1rem 0;
+            border-top: 1px solid var(--beige);
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkout-btn {
+            background-color: var(--dorado);
+            color: var(--cafe-oscuro);
+            border: none;
+            padding: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--cafe-medio);
+            color: var(--blanco);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--cafe-oscuro);
+            color: var(--blanco);
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-col h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--dorado);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: var(--beige);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--dorado);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background-color: var(--cafe-medio);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--dorado);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--cafe-medio);
+            font-size: 0.9rem;
+            color: var(--beige);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.3rem 0;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            section h2 {
+                font-size: 2rem;
+            }
+            
+            .store-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cart {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con menú de navegación -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-img">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <div class="logo-text">
+                        CAFÉ AROMAS
+                        <span>CAFETERÍA DE ESPECIALIDAD</span>
+                    </div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">PÁGINA PRINCIPAL</a></li>
+                    <li><a href="#quienes-somos">¿QUIÉNES SOMOS?</a></li>
+                    <li><a href="#mision">MISIÓN</a></li>
+                    <li><a href="#servicios">SERVICIOS</a></li>
+                    <li><a href="#sucursales">SUCURSALES</a></li>
+                    <li><a href="#tienda">TIENDA EN LÍNEA</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>EL ARTE DEL CAFÉ</h1>
+            <p>Descubre el placer de un café de especialidad cuidadosamente seleccionado y preparado por nuestros maestros bari
+            <a href="#tienda" class="btn">Ver nuestra tienda</a>
+        </div>
+    </section>
+
+    <!-- Sección Quiénes Somos -->
+    <section id="quienes-somos">
+        <div class="container">
+            <h2>¿QUIÉNES SOMOS?</h2>
+            <div class="about-container">
+                <div class="about-text">
+                    <p style="margin-bottom: 1.5rem;">En Café Aromas, somos apasionados por el café de calidad. Desde nuestra f
+                    <p style="margin-bottom: 1.5rem;">Nuestro equipo está formado por baristas certificados, tostadores experto
+                    <p>Cada grano que servimos es cuidadosamente seleccionado de fincas sostenibles, tostado artesanalmente en 
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Misión -->
+    <section id="mision" class="mission">
+        <div class="container">
+            <h2 style="color: var(--blanco);">NUESTRA MISIÓN</h2>
+            <div class="mission-content">
+                <div class="mission-statement">
+                    Transformar la experiencia del café a través de la excelencia en cada etapa del proceso, desde el cultivo h
+                </div>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-star"></i>
+                        <h3>Calidad</h3>
+                        <p>Buscamos la excelencia en cada detalle, desde la selección de granos hasta la preparación final.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Sostenibilidad</h3>
+                        <p>Trabajamos con productores que implementan prácticas agrícolas responsables.</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Comunidad</h3>
+                        <p>Creemos en el poder del café para unir personas y construir comunidades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2>NUESTROS SERVICIOS</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1497515114629-f71d
+                    <div class="service-content">
+                        <h3>Café de Especialidad</h3>
+                        <p>Disfruta de nuestras selecciones de granos únicos, preparados con métodos artesanales como pour over
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd82
+                    <div class="service-content">
+                        <h3>Repostería Artesanal</h3>
+                        <p>Nuestros pasteles, galletas y postres son elaborados diariamente con ingredientes frescos y de la má
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d
+                    <div class="service-content">
+                        <h3>Talleres de Café</h3>
+                        <p>Aprende sobre el mundo del café en nuestros talleres para aficionados y profesionales.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1527525443983-6e60
+                    <div class="service-content">
+                        <h3>Eventos Especiales</h3>
+                        <p>Celebra tus eventos corporativos o personales en nuestros espacios especialmente diseñados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sucursales -->
+    <section id="sucursales" class="branches">
+        <div class="container">
+            <h2>NUESTRAS SUCURSALES</h2>
+            <div class="branches-grid">
+                <div class="branch-card">
+                    <div class="branch-img" style="background-image: url('https://images.unsplash.com/photo-1514933651103-005ee
+                    <div class="branch-info">
+                        <h3>Sucursal Centro</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. Principal #123, Centro Histórico</p>
+                        <p><i class="fas fa-clock"></i> Lunes a Viernes: 7:00 am - 10:00 pm</p>
+                        <p><i class="fas fa-clock"></i> Sábados y Domingos: 8:00 am - 11:00 pm</p>
+                        <p><i class="fas fa-phone"></i> (55) 1234-5678</p>
+                    </div>
+                </div>
+                <div class="branch-card">
+                    <div class="branch-img" style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550c
+                    <div class="branch-info">
+                        <h3>Sucursal Norte</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Plaza Comercial Norte, Local #45</p>
+                        <p><i class="fas fa-clock"></i> Lunes a Domingo: 8:00 am - 10:00 pm</p>
+                        <p><i class="fas fa-phone"></i> (55) 2345-6789</p>
+                    </div>
+                </div>
+                <div class="branch-card">
+                    <div class="branch-img" style="background-image: url('https://images.unsplash.com/photo-1463797221720-6b07e
+                    <div class="branch-info">
+                        <h3>Sucursal Jardines</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Calle Flores #789, Col. Jardines</p>
+                        <p><i class="fas fa-clock"></i> Lunes a Sábado: 7:30 am - 9:30 pm</p>
+                        <p><i class="fas fa-clock"></i> Domingo: 9:00 am - 8:00 pm</p>
+                        <p><i class="fas fa-phone"></i> (55) 3456-7890</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Tienda -->
+    <section id="tienda" class="store">
+        <div class="container">
+            <h2>TIENDA EN LÍNEA</h2>
+            
+            <div class="store-header">
+                <div class="store-filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="cafe">Cafés</button>
+                    <button class="filter-btn" data-filter="panaderia">Panadería</button>
+                </div>
+                <button class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i> Carrito
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Cafés -->
+                <div class="product-card" data-category="cafe">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1515442261605-6598
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-content">
+                        <h3>Café Etiopía</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-globe-americas"></i> Origen: Sidamo, Etiopía</p>
+                            <p><i class="fas fa-mountain"></i> Altitud: 1,800-2,200 msnm</p>
+                            <p><i class="fas fa-wine-glass-alt"></i> Notas: Frutos rojos, floral</p>
+                            <p><i class="fas fa-fire"></i> Tostado: Medio</p>
+                        </div>
+                        <div class="price">$320 MXN / 500g</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="cafe">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1536257104079-aa99
+                    <div class="product-content">
+                        <h3>Café Colombia</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-globe-americas"></i> Origen: Huila, Colombia</p>
+                            <p><i class="fas fa-mountain"></i> Altitud: 1,500-1,800 msnm</p>
+                            <p><i class="fas fa-wine-glass-alt"></i> Notas: Chocolate, caramelo</p>
+                            <p><i class="fas fa-fire"></i> Tostado: Medio-Oscuro</p>
+                        </div>
+                        <div class="price">$290 MXN / 500g</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="cafe">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1522992319-0365e5f
+                    <div class="product-badge">Popular</div>
+                    <div class="product-content">
+                        <h3>Café Brasil</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-globe-americas"></i> Origen: Minas Gerais, Brasil</p>
+                            <p><i class="fas fa-mountain"></i> Altitud: 900-1,200 msnm</p>
+                            <p><i class="fas fa-wine-glass-alt"></i> Notas: Nuez, chocolate</p>
+                            <p><i class="fas fa-fire"></i> Tostado: Oscuro</p>
+                        </div>
+                        <div class="price">$270 MXN / 500g</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="cafe">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1507133750040-4a8f
+                    <div class="product-content">
+                        <h3>Café Guatemala</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-globe-americas"></i> Origen: Antigua, Guatemala</p>
+                            <p><i class="fas fa-mountain"></i> Altitud: 1,500-1,700 msnm</p>
+                            <p><i class="fas fa-wine-glass-alt"></i> Notas: Cítrico, caramelo</p>
+                            <p><i class="fas fa-fire"></i> Tostado: Medio</p>
+                        </div>
+                        <div class="price">$350 MXN / 500g</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="cafe">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1580915411954-282c
+                    <div class="product-content">
+                        <h3>Café Kenia</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-globe-americas"></i> Origen: Nyeri, Kenia</p>
+                            <p><i class="fas fa-mountain"></i> Altitud: 1,600-1,900 msnm</p>
+                            <p><i class="fas fa-wine-glass-alt"></i> Notas: Grosella, tomate</p>
+                            <p><i class="fas fa-fire"></i> Tostado: Medio-Claro</p>
+                        </div>
+                        <div class="price">$380 MXN / 500g</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="cafe">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1501339847302-ac42
+                    <div class="product-content">
+                        <h3>Kit Iniciación</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-box-open"></i> Incluye: Prensa francesa</p>
+                            <p><i class="fas fa-coffee"></i> Molinillo manual</p>
+                            <p><i class="fas fa-weight"></i> 500g de café Colombia</p>
+                            <p><i class="fas fa-book"></i> Guía de preparación</p>
+                        </div>
+                        <div class="price">$890 MXN</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <!-- Panadería -->
+                <div class="product-card" data-category="panaderia">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1608190003443-86b2
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-content">
+                        <h3>Croissants</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-bread-slice"></i> Tipo: Hojaldre</p>
+                            <p><i class="fas fa-seedling"></i> Ingredientes: Mantequilla francesa</p>
+                            <p><i class="fas fa-thermometer-half"></i> Horneado: 18 horas</p>
+                            <p><i class="fas fa-leaf"></i> Vegano: No</p>
+                        </div>
+                        <div class="price">$35 MXN c/u</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="panaderia">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1550617931-e17a7b7
+                    <div class="product-content">
+                        <h3>Pan de Chocolate</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-bread-slice"></i> Tipo: Brioche</p>
+                            <p><i class="fas fa-seedling"></i> Ingredientes: Chocolate belga</p>
+                            <p><i class="fas fa-weight"></i> Peso: 250g</p>
+                            <p><i class="fas fa-leaf"></i> Vegano: No</p>
+                        </div>
+                        <div class="price">$45 MXN</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="panaderia">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249
+                    <div class="product-badge">Popular</div>
+                    <div class="product-content">
+                        <h3>Pastel de Zanahoria</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-birthday-cake"></i> Tipo: Tarta</p>
+                            <p><i class="fas fa-seedling"></i> Ingredientes: Zanahoria, nueces</p>
+                            <p><i class="fas fa-weight"></i> Peso: 800g</p>
+                            <p><i class="fas fa-leaf"></i> Vegano: Sí</p>
+                        </div>
+                        <div class="price">$280 MXN</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="panaderia">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1587241321921-91a8
+                    <div class="product-content">
+                        <h3>Galletas de Avena</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-cookie"></i> Tipo: Galleta</p>
+                            <p><i class="fas fa-seedling"></i> Ingredientes: Avena, pasas, miel</p>
+                            <p><i class="fas fa-weight"></i> Peso: 50g c/u</p>
+                            <p><i class="fas fa-leaf"></i> Vegano: Sí</p>
+                        </div>
+                        <div class="price">$25 MXN c/u</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="panaderia">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1608190003443-86b2
+                    <div class="product-content">
+                        <h3>Pan de Centeno</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-bread-slice"></i> Tipo: Pan de masa madre</p>
+                            <p><i class="fas fa-seedling"></i> Ingredientes: Centeno integral</p>
+                            <p><i class="fas fa-weight"></i> Peso: 500g</p>
+                            <p><i class="fas fa-leaf"></i> Vegano: Sí</p>
+                        </div>
+                        <div class="price">$85 MXN</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="panaderia">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1563729784474-d77d
+                    <div class="product-badge">Especial</div>
+                    <div class="product-content">
+                        <h3>Muffins de Arándanos</h3>
+                        <div class="product-details">
+                            <p><i class="fas fa-muffin"></i> Tipo: Muffin</p>
+                            <p><i class="fas fa-seedling"></i> Ingredientes: Arándanos frescos</p>
+                            <p><i class="fas fa-weight"></i> Peso: 120g c/u</p>
+                            <p><i class="fas fa-leaf"></i> Vegano: No</p>
+                        </div>
+                        <div class="price">$35 MXN c/u</div>
+                        <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrito de compras -->
+    <div class="cart-overlay">
+        <div class="cart">
+            <div class="cart-header">
+                <h3>Tu Carrito</h3>
+                <button class="close-cart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items">
+                <!-- Los elementos del carrito se agregarán aquí dinámicamente -->
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price">$0 MXN</span>
+            </div>
+            <button class="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Café Aromas</h3>
+                    <p>Tu cafetería de especialidad donde cada taza cuenta una historia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-right"></i><a href="#inicio">Inicio</a></li>
+                        <li><i class="fas fa-chevron-right"></i><a href="#quienes-somos">Quiénes Somos</a></li>
+                        <li><i class="fas fa-chevron-right"></i><a href="#servicios">Servicios</a></li>
+                        <li><i class="fas fa-chevron-right"></i><a href="#sucursales">Sucursales</a></li>
+                        <li><i class="fas fa-chevron-right"></i><a href="#tienda">Tienda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contáctanos</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (55) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@cafearomas.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Principal #123, CDMX</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Boletín</h3>
+                    <p>Suscríbete para recibir promociones y novedades.</p>
+                    <form style="margin-top: 1rem; display: flex; gap: 10px;">
+                        <input type="email" placeholder="Tu correo electrónico" style="flex: 1; padding: 0.8rem; border-radius:
+                        <button type="submit" style="background-color: var(--dorado); color: var(--cafe-oscuro); border: none; 
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Café Aromas. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de productos
+        const products = [
+            {
+                id: 1,
+                name: "Café Etiopía",
+                description: "Notas florales con toques de frutos rojos",
+                price: 320,
+                category: "cafe",
+                image: "https://images.unsplash.com/photo-1515442261605-65987783cb6a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 2,
+                name: "Café Colombia",
+                description: "Balance perfecto con notas de chocolate",
+                price: 290,
+                category: "cafe",
+                image: "https://images.unsplash.com/photo-1536257104079-aa99c6460a5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 3,
+                name: "Café Brasil",
+                description: "Cuerpo completo con notas de nuez",
+                price: 270,
+                category: "cafe",
+                image: "https://images.unsplash.com/photo-1522992319-0365e5f11656?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wY
+            },
+            {
+                id: 4,
+                name: "Café Guatemala",
+                description: "Sabores cítricos con toques de caramelo",
+                price: 350,
+                category: "cafe",
+                image: "https://images.unsplash.com/photo-1507133750040-4a8f57021571?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 5,
+                name: "Café Kenia",
+                description: "Intenso con notas de grosella negra",
+                price: 380,
+                category: "cafe",
+                image: "https://images.unsplash.com/photo-1580915411954-282cb1b0d780?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 6,
+                name: "Kit Iniciación",
+                description: "Todo lo necesario para preparar café en casa",
+                price: 890,
+                category: "cafe",
+                image: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 7,
+                name: "Croissants",
+                description: "Hechos con mantequilla francesa",
+                price: 35,
+                category: "panaderia",
+                image: "https://images.unsplash.com/photo-1608190003443-86b2636f1f02?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 8,
+                name: "Pan de Chocolate",
+                description: "Con chispas de chocolate belga",
+                price: 45,
+                category: "panaderia",
+                image: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wY
+            },
+            {
+                id: 9,
+                name: "Pastel de Zanahoria",
+                description: "Con nueces y frosting de queso crema",
+                price: 280,
+                category: "panaderia",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 10,
+                name: "Galletas de Avena",
+                description: "Con pasas y nueces, horneadas al momento",
+                price: 25,
+                category: "panaderia",
+                image: "https://images.unsplash.com/photo-1587241321921-91a834d6d191?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 11,
+                name: "Pan de Centeno",
+                description: "Hecho con masa madre natural",
+                price: 85,
+                category: "panaderia",
+                image: "https://images.unsplash.com/photo-1608190003443-86b2636f1f02?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            },
+            {
+                id: 12,
+                name: "Muffins de Arándanos",
+                description: "Con arándanos frescos y crujiente de azúcar",
+                price: 35,
+                category: "panaderia",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by
+            }
+        ];
+
+        // Variables globales
+        let cart = [];
+        let total = 0;
+
+        // Efecto suave al hacer clic en enlaces del menú
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Filtros de productos
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Quitar clase activa de todos los botones
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Añadir clase activa al botón clickeado
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const productCards = document.querySelectorAll('.product-card');
+                
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Abrir y cerrar carrito
+        document.querySelector('.cart-btn').addEventListener('click', function() {
+            document.querySelector('.cart-overlay').classList.add('active');
+        });
+        
+        document.querySelector('.close-cart').addEventListener('click', function() {
+            document.querySelector('.cart-overlay').classList.remove('active');
+        });
+        
+        // Añadir productos al carrito
+        document.querySelectorAll('.add-to-cart').forEach((button, index) => {
+            button.addEventListener('click', function() {
+                const product = products[index];
+                
+                // Verificar si el producto ya está en el carrito
+                const existingItem = cart.find(item => item.id === product.id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({...product, quantity: 1});
+                }
+                
+                // Actualizar carrito
+                updateCart();
+                
+                // Feedback visual
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Añadido';
+                this.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.backgroundColor = '';
+                }, 2000);
+            });
+        });
+        
+        // Actualizar carrito
+        function updateCart() {
+            const cartItems = document.querySelector('.cart-items');
+            const cartCount = document.querySelector('.cart-count');
+            const totalPrice = document.querySelector('.total-price');
+            
+            // Vaciar carrito
+            cartItems.innerHTML = '';
+            total = 0;
+            
+            // Añadir productos al carrito
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+                    <div class="cart-item-img" style="background-image: url('${item.image}')"></div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">$${item.price} MXN</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                        </div>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Actualizar contador y total
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            totalPrice.textContent = `$${total} MXN`;
+            
+            // Añadir eventos a los botones de cantidad
+            document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === id);
+                    
+                    if (item.quantity > 1) {
+                        item.quantity -= 1;
+                    } else {
+                        cart = cart.filter(item => item.id !== id);
+                    }
+                    
+                    updateCart();
+                });
+            });
+            
+            document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === id);
+                    item.quantity += 1;
+                    updateCart();
+                });
+            });
+        }
+        
+        // Botón de pago
+        document.querySelector('.checkout-btn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            alert(`¡Gracias por tu compra! Total: $${total} MXN`);
+            cart = [];
+            updateCart();
+            document.querySelector('.cart-overlay').classList.remove('active');
+        });
+        
+        // Animación para las tarjetas al aparecer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.service-card, .value-card, .branch-card, .product-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.animation = 'none';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>     
